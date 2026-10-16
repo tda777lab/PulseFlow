@@ -484,6 +484,9 @@ $RECYCLE.BIN/
 # Local documentation backups
 /docs/.ru-backup/
 
+# Local learning notes maintained outside the tracked project documentation.
+/.staging/
+
 # Local performance-test output
 tests/performance/results/
 
