@@ -13,7 +13,7 @@ using PulseFlow.Api.Startup;
 
 var builder = WebApplication.CreateBuilder(args);
 
-string? connectionString = builder.Configuration.GetConnectionString("PulseFlow");
+var connectionString = builder.Configuration.GetConnectionString("PulseFlow");
 if (connectionString is null)
 {
     throw new InvalidOperationException("Connection string 'PulseFlow' is required.");

@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace PulseFlow.Api.Health;
 
@@ -16,9 +15,18 @@ public static class HealthCheckExtensions
         services
             .AddOptions<ReadinessOptions>()
             .Bind(configuration.GetRequiredSection(ReadinessOptions.SectionName))
-            .Validate(options => options.Timeout > TimeSpan.Zero, "HealthChecks:Timeout must be greater than zero.")
             .Validate(
-                options => options.Timeout.TotalMilliseconds <= int.MaxValue,
+                options =>
+                {
+                    return options.Timeout > TimeSpan.Zero;
+                },
+                "HealthChecks:Timeout must be greater than zero."
+            )
+            .Validate(
+                options =>
+                {
+                    return options.Timeout.TotalMilliseconds <= int.MaxValue;
+                },
                 $"HealthChecks:Timeout must be no more than {int.MaxValue} milliseconds."
             )
             .ValidateOnStart();
@@ -41,10 +49,25 @@ public static class HealthCheckExtensions
 
     public static WebApplication MapPulseFlowHealthChecks(this WebApplication app)
     {
-        app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
+        app.MapHealthChecks(
+            "/health/live",
+            new HealthCheckOptions
+            {
+                Predicate = _ =>
+                {
+                    return false;
+                },
+            }
+        );
         app.MapHealthChecks(
             "/health/ready",
-            new HealthCheckOptions { Predicate = registration => registration.Tags.Contains("ready") }
+            new HealthCheckOptions
+            {
+                Predicate = registration =>
+                {
+                    return registration.Tags.Contains("ready");
+                },
+            }
         );
 
         return app;
