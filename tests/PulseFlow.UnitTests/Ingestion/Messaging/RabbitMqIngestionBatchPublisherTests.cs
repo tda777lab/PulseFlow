@@ -1,4 +1,6 @@
 using System.Reflection;
+using System.Diagnostics.Metrics;
+using PulseFlow.Api.Observability;
 using Microsoft.Extensions.Logging.Abstractions;
 using PulseFlow.Api.Ingestion.Messaging;
 using PulseFlow.Api.Ingestion.Messaging.RabbitMq;
@@ -273,6 +275,37 @@ public sealed class RabbitMqIngestionBatchPublisherTests
         // Assert
         Assert.Equal(4, channelFactory.CreatedChannels.Count);
         Assert.All(channelFactory.CreatedChannels, static channel => Assert.True(channel.Disposed));
+    }
+
+    [Fact]
+    public async Task PublishAsync_ConfirmationTimesOut_DoesNotCountAcceptedEvents()
+    {
+        // Arrange
+        var channelFactory = new ScriptedPublisherChannelFactory();
+        channelFactory.EnqueueChannel(PublishOutcome.BlockUntilCanceled);
+        await using var publisher = CreatePublisher(channelFactory);
+        await publisher.InitializeAsync(CancellationToken.None);
+        var measurements = new List<long>();
+        using var listener = new MeterListener();
+        var isCurrentTest = new AsyncLocal<bool> { Value = true };
+        listener.InstrumentPublished = (instrument, meterListener) =>
+        {
+            if (instrument.Meter.Name == PulseFlowMetrics.MeterName && instrument.Name == "pulseflow.events.accepted")
+            {
+                meterListener.EnableMeasurementEvents(instrument);
+            }
+        };
+        listener.SetMeasurementEventCallback<long>((_, value, _, _) =>
+        {
+            if (isCurrentTest.Value) measurements.Add(value);
+        });
+        listener.Start();
+
+        // Act
+        await Assert.ThrowsAsync<TimeoutException>(() => publisher.PublishAsync("{}\n"u8.ToArray(), CancellationToken.None));
+
+        // Assert
+        Assert.Empty(measurements);
     }
 
     #region Test helpers

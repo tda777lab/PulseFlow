@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using PulseFlow.Api.Observability;
 using RabbitMQ.Client;
 
 namespace PulseFlow.Api.Ingestion.Messaging.RabbitMq;
@@ -116,6 +117,7 @@ internal sealed class RabbitMqIngestionBatchPublisher : IIngestionBatchPublisher
         {
             slot = await LeaseSlotAsync(publisherChannels, ct);
             await PublishWithConfirmationAsync(slot, rawBatch, ct);
+            PulseFlowMetrics.RecordPublishedBatch(rawBatch.Span);
         }
         finally
         {

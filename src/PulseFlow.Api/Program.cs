@@ -7,6 +7,7 @@ using PulseFlow.Api.Ingestion.Ndjson;
 using PulseFlow.Api.Ingestion.Persistence;
 using PulseFlow.Api.Ingestion.RateLimiting;
 using PulseFlow.Api.Ingestion.Validation;
+using PulseFlow.Api.Observability;
 using PulseFlow.Api.Persistence;
 using PulseFlow.Api.Persistence.Events;
 using PulseFlow.Api.Startup;
@@ -18,6 +19,8 @@ if (connectionString is null)
 {
     throw new InvalidOperationException("Connection string 'PulseFlow' is required.");
 }
+
+builder.Services.AddPulseFlowObservability();
 
 var readinessTimeout = HealthCheckExtensions.GetReadinessTimeout(builder.Configuration);
 builder.Services.AddPulseFlowHttpApplication(builder.Configuration);
@@ -47,6 +50,7 @@ builder.Services.AddScoped<IngestEventsHandler>(services =>
 
 var app = builder.Build();
 
+app.UsePulseFlowObservability();
 app.UsePulseFlowHttpApplication();
 
 app.Run();

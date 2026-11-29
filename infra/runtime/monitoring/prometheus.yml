@@ -7,6 +7,10 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
+  - job_name: pulseflow-api
+    static_configs:
+      - targets: ["10.0.1.10:8081", "10.0.1.10:8082"]
+
   - job_name: rabbitmq
     static_configs:
       - targets: ["10.0.1.20:15692"]

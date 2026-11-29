@@ -2,6 +2,7 @@ using PulseFlow.Api.Ingestion.Contracts;
 using PulseFlow.Api.Ingestion.Ndjson;
 using PulseFlow.Api.Ingestion.Persistence;
 using PulseFlow.Api.Ingestion.Validation;
+using PulseFlow.Api.Observability;
 
 namespace PulseFlow.Api.Ingestion;
 
@@ -48,6 +49,7 @@ public sealed class IngestEventsHandler
             // Malformed NDJSON is rejected before contract validation.
             if (record.IsMalformed)
             {
+                PulseFlowMetrics.Rejected.Add(1);
                 continue;
             }
 
@@ -56,6 +58,7 @@ public sealed class IngestEventsHandler
             // Valid JSON can still violate the event contract.
             if (!validationResult.IsValid)
             {
+                PulseFlowMetrics.Rejected.Add(1);
                 continue;
             }
 

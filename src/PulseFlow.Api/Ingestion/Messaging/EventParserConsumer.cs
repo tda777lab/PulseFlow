@@ -1,6 +1,8 @@
+using System.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using PulseFlow.Api.Ingestion;
 using PulseFlow.Api.Ingestion.Ndjson;
+using PulseFlow.Api.Observability;
 using PulseFlow.Api.Startup;
 
 namespace PulseFlow.Api.Ingestion.Messaging;
@@ -81,9 +83,11 @@ public sealed class EventParserConsumer : BackgroundService, IStartupReadinessPa
 
     private async Task ProcessDeliveryAsync(IngestionBatchDelivery delivery, CancellationToken cancellationToken)
     {
+        var started = Stopwatch.GetTimestamp();
         try
         {
             await ProcessBatchAsync(delivery.Body, cancellationToken);
+            PulseFlowMetrics.Processed.Add(1);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -91,8 +95,13 @@ public sealed class EventParserConsumer : BackgroundService, IStartupReadinessPa
         }
         catch (Exception exception)
         {
+            PulseFlowMetrics.Failures.Add(1);
             await RejectAfterProcessingFailureAsync(delivery, exception, cancellationToken);
             return;
+        }
+        finally
+        {
+            PulseFlowMetrics.ProcessingDuration.Record(Stopwatch.GetElapsedTime(started).TotalSeconds);
         }
 
         // RabbitMQ can forget this batch only after processing and scoped services finish.

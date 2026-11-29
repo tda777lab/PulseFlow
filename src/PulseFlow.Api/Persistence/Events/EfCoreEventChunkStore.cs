@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -6,6 +7,7 @@ using Npgsql;
 using NpgsqlTypes;
 using PulseFlow.Api.Ingestion.Contracts;
 using PulseFlow.Api.Ingestion.Persistence;
+using PulseFlow.Api.Observability;
 
 namespace PulseFlow.Api.Persistence.Events;
 
@@ -27,6 +29,19 @@ public sealed class EfCoreEventChunkStore : IEventChunkStore
             return;
         }
 
+        var started = Stopwatch.GetTimestamp();
+        try
+        {
+            await StoreChunkAsync(events, ct);
+        }
+        finally
+        {
+            PulseFlowMetrics.PersistenceDuration.Record(Stopwatch.GetElapsedTime(started).TotalSeconds);
+        }
+    }
+
+    private async Task StoreChunkAsync(IReadOnlyCollection<EventEnvelope> events, CancellationToken ct)
+    {
         await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
         var connection = (NpgsqlConnection)_dbContext.Database.GetDbConnection();
         var databaseTransaction = (NpgsqlTransaction)transaction.GetDbTransaction();
@@ -54,8 +69,9 @@ public sealed class EfCoreEventChunkStore : IEventChunkStore
             index++;
         }
 
-        await command.ExecuteNonQueryAsync(ct);
+        int inserted = await command.ExecuteNonQueryAsync(ct);
         await transaction.CommitAsync(ct);
+        PulseFlowMetrics.Persisted.Add(inserted);
     }
 
     private static string CreateInsertCommand(IReadOnlyCollection<EventEnvelope> events)

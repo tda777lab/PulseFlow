@@ -21,6 +21,8 @@ services:
     restart: "no"
 
   api-1:
+    ports:
+      - "10.0.1.10:8081:8080"
     image: ${PULSEFLOW_IMAGE:?PULSEFLOW_IMAGE must be set}
     restart: unless-stopped
     depends_on:
@@ -29,6 +31,8 @@ services:
     environment: *api-environment
 
   api-2:
+    ports:
+      - "10.0.1.10:8082:8080"
     image: ${PULSEFLOW_IMAGE:?PULSEFLOW_IMAGE must be set}
     restart: unless-stopped
     depends_on:

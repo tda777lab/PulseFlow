@@ -1,3 +1,5 @@
+using System.Diagnostics.Metrics;
+using PulseFlow.Api.Observability;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PulseFlow.Api.Ingestion.Contracts;
@@ -188,6 +190,39 @@ public sealed class EfCoreEventChunkStoreTests : IClassFixture<PostgreSqlFixture
         var count = await readContext.EventRecords.CountAsync(eventRecord =>
             eventRecord.Source == Source && eventRecord.EventId == eventId);
         Assert.Equal(1, count);
+    }
+
+    [Fact]
+    public async Task StoreAsync_RedeliveredEvent_CountsOnlyNewlyInsertedEvent()
+    {
+        // Arrange
+        var envelope = CreateValidEnvelope(CreateRecordJson(
+            "metric.test", "urn:pulseflow:test:metric", "2026-08-20T10:00:00Z", new { }, Guid.NewGuid()));
+        await using var context = CreateDbContext();
+        await context.Database.MigrateAsync();
+        var store = CreateStore(context);
+        var values = new List<long>();
+        var isCurrentTest = new AsyncLocal<bool> { Value = true };
+        using var listener = new MeterListener();
+        listener.InstrumentPublished = (instrument, meterListener) =>
+        {
+            if (instrument.Meter.Name == PulseFlowMetrics.MeterName && instrument.Name == "pulseflow.events.persisted")
+            {
+                meterListener.EnableMeasurementEvents(instrument);
+            }
+        };
+        listener.SetMeasurementEventCallback<long>((_, measurement, _, _) =>
+        {
+            if (isCurrentTest.Value) values.Add(measurement);
+        });
+        listener.Start();
+
+        // Act
+        await store.StoreAsync(new[] { envelope });
+        await store.StoreAsync(new[] { envelope });
+
+        // Assert
+        Assert.Equal(new long[] { 1, 0 }, values);
     }
 
     #region Test helpers
