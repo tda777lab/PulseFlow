@@ -11,6 +11,16 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.99.0-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_ADDR: redis://redis:6379
+    ports:
+      - "10.0.1.20:9121:9121"
+    depends_on:
+      redis:
+        condition: service_healthy
 
 volumes:
   redis_data:
