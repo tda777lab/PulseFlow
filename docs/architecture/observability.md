@@ -76,3 +76,28 @@ in place of `5m` when appropriate.
 See [Microsoft's runtime metric reference](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-runtime)
 and [ASP.NET Core HTTP metrics](https://learn.microsoft.com/en-us/aspnet/core/metrics/http?view=aspnetcore-10.0)
 for built-in instrument semantics.
+
+## Provisioned performance dashboard
+
+The monitoring Compose project provisions **PulseFlow Performance & Observability**
+from `infra/runtime/monitoring/grafana/` using the existing `prometheus` datasource.
+The API instance and EC2 host selectors discover labels from Prometheus targets; the
+host selector applies to node-exporter panels and the API selector to API panels.
+New replicas must still be configured as Prometheus scrape targets. Compare runs by
+selecting their time ranges; the dashboard does not store experiment metadata.
+
+HTTP throughput, latency, status and distribution use completed `POST api/events`
+requests and exclude health checks and scrapes. Active requests have no route label
+and therefore include all HTTP traffic. The 5xx ratio can be absent before a 5xx
+series exists or undefined without traffic. RabbitMQ backlog and message rates are
+broker-wide, not specific to the ingestion queue. Histogram quantiles and business
+counter limitations above also apply. Empty panels are not replaced with zero.
+
+Validate the dashboard against a running deployment: confirm the actual HTTP route
+and method labels, all .NET runtime instruments and histogram series, exporter labels
+and metrics, and successful scrape targets. RabbitMQ needs its Prometheus plugin
+enabled; publishing port 15692 alone does not enable it. The current runtime Compose
+does not enable the plugin. Node network and disk totals can include virtual or
+layered devices; inspect the host device labels before interpreting results. HAProxy
+ingress traffic includes all frontend requests. Select a representative load window
+and verify that published and acknowledged rates and queue gauges reflect the broker.
