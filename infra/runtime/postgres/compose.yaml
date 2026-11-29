@@ -15,6 +15,18 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_URI: "postgres:5432/${PULSEFLOW_POSTGRES_DB}?sslmode=disable"
+      DATA_SOURCE_USER: ${PULSEFLOW_POSTGRES_USER}
+      DATA_SOURCE_PASS: ${PULSEFLOW_POSTGRES_PASSWORD}
+    ports:
+      - "10.0.1.30:9187:9187"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:
