@@ -586,7 +586,9 @@ requirements and not claims about the currently implemented architecture:
 
 - liveness and readiness health checks;
 - structured logging and correlation IDs;
-- metrics, distributed tracing, and broader observability;
+- OpenTelemetry and Prometheus metrics are implemented locally for HTTP, runtime, and ingestion;
+  see [metrics documentation](architecture/observability.md); deployed verification,
+  distributed tracing, and broader observability remain pending;
 - authentication and authorization;
 - rate limiting and request/input limits;
 - resilience and retry policies where concrete failure behavior justifies them;

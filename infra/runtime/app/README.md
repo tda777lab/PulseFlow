@@ -40,3 +40,10 @@ Export placeholder values in the current shell, then run:
 ```powershell
 docker compose -f infra/runtime/app/compose.yaml config
 ```
+
+## API metrics
+
+API replicas expose `/metrics` on private host ports `10.0.1.10:8081` and
+`:8082`. These ports also expose the regular API and must be restricted to trusted
+network clients; HAProxy denies public access to the metrics path. Prometheus scrapes
+each address directly. See [metrics documentation](../../../docs/architecture/observability.md).
