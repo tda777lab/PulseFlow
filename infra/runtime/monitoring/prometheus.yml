@@ -36,3 +36,7 @@ scrape_configs:
       - targets: ["10.0.1.40:9100"]
         labels:
           host: pulseflow-monitoring
+
+  - job_name: haproxy
+    static_configs:
+      - targets: ["10.0.1.10:8404"]

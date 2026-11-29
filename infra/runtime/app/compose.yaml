@@ -46,5 +46,6 @@ services:
         condition: service_started
     ports:
       - "80:8080"
+      - "10.0.1.10:8404:8404"
     volumes:
       - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
