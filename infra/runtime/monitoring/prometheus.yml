@@ -14,7 +14,25 @@ scrape_configs:
   - job_name: redis
     static_configs:
       - targets: ["10.0.1.20:9121"]
-      
+
   - job_name: postgres
     static_configs:
       - targets: ["10.0.1.30:9187"]
+
+  - job_name: node
+    static_configs:
+      - targets: ["10.0.1.10:9100"]
+        labels:
+          host: pulseflow-app
+
+      - targets: ["10.0.1.20:9100"]
+        labels:
+          host: pulseflow-messaging
+
+      - targets: ["10.0.1.30:9100"]
+        labels:
+          host: pulseflow-postgres
+
+      - targets: ["10.0.1.40:9100"]
+        labels:
+          host: pulseflow-monitoring
