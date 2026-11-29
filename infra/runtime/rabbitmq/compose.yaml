@@ -8,6 +8,7 @@ services:
     ports:
       - "5672:5672"
       - "127.0.0.1:15672:15672"
+      - "10.0.1.20:15692:15692"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     healthcheck:
