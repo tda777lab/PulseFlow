@@ -15,6 +15,40 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  pgbouncer:
+    image: edoburu/pgbouncer:v1.25.1-p0
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${PULSEFLOW_POSTGRES_DB:?PULSEFLOW_POSTGRES_DB must be set}
+      DB_USER: ${PULSEFLOW_POSTGRES_USER:?PULSEFLOW_POSTGRES_USER must be set}
+      DB_PASSWORD: ${PULSEFLOW_POSTGRES_PASSWORD:?PULSEFLOW_POSTGRES_PASSWORD must be set}
+      AUTH_TYPE: scram-sha-256
+      ADMIN_USERS: ${PULSEFLOW_POSTGRES_USER:?PULSEFLOW_POSTGRES_USER must be set}
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: ${PULSEFLOW_PGBOUNCER_MAX_CLIENT_CONN:-300}
+      DEFAULT_POOL_SIZE: ${PULSEFLOW_PGBOUNCER_DEFAULT_POOL_SIZE:-20}
+      MAX_DB_CONNECTIONS: ${PULSEFLOW_PGBOUNCER_MAX_DB_CONNECTIONS:-20}
+    ports:
+      - "${PULSEFLOW_POSTGRES_BIND_IP:-10.0.1.30}:6432:5432"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  pgbouncer-exporter:
+    image: prometheuscommunity/pgbouncer-exporter:v0.12.0
+    restart: unless-stopped
+    environment:
+      PGBOUNCER_EXPORTER_CONNECTION_STRING: "host=pgbouncer port=5432 dbname=pgbouncer sslmode=disable"
+      PGUSER: ${PULSEFLOW_POSTGRES_USER:?PULSEFLOW_POSTGRES_USER must be set}
+      PGPASSWORD: ${PULSEFLOW_POSTGRES_PASSWORD:?PULSEFLOW_POSTGRES_PASSWORD must be set}
+    ports:
+      - "${PULSEFLOW_POSTGRES_BIND_IP:-10.0.1.30}:9127:9127"
+    depends_on:
+      - pgbouncer
+
   postgres-exporter:
     image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
     restart: unless-stopped

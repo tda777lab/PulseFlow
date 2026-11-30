@@ -136,6 +136,22 @@ resource "aws_security_group" "postgres" {
     security_groups = [aws_security_group.app.id]
   }
 
+  ingress {
+    description     = "PulseFlow application PgBouncer traffic"
+    from_port       = 6432
+    to_port         = 6432
+    protocol        = "tcp"
+    security_groups = [aws_security_group.app.id]
+  }
+
+  ingress {
+    description = "PgBouncer metrics from the private VPC"
+    from_port   = 9127
+    to_port     = 9127
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
   egress {
     description = "Outbound connectivity for host operations and future runtime installation"
     from_port   = 0
