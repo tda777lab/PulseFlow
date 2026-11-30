@@ -29,7 +29,7 @@ and preserves the established queue, publisher, ingestion, and rate-limit values
 ## Host port and storage
 
 - Host port `80` is published to HAProxy container port `8080`.
-- API containers publish no host ports.
+- API ports `8081` and `8082` are bound to the private app address for Prometheus.
 - This runtime has no persistent named volume; durable data belongs to the PostgreSQL,
   RabbitMQ, and Redis runtimes.
 
@@ -47,3 +47,30 @@ API replicas expose `/metrics` on private host ports `10.0.1.10:8081` and
 `:8082`. These ports also expose the regular API and must be restricted to trusted
 network clients; HAProxy denies public access to the metrics path. Prometheus scrapes
 each address directly. See [metrics documentation](../../../docs/architecture/observability.md).
+
+## Experimental replica budget
+
+Compose defaults to 0.75 CPU and 768 MiB per API replica. Override these and the
+existing application concurrency settings in `infra/runtime/app/.env`:
+
+```dotenv
+PULSEFLOW_CPU_LIMIT=0.75
+PULSEFLOW_MEMORY_LIMIT_MIB=768
+PULSEFLOW_CONSUMER_COUNT=1
+PULSEFLOW_PUBLISHER_CHANNEL_COUNT=4
+PULSEFLOW_APP_BIND_IP=10.0.1.10
+```
+
+The four settings are also passed to the API as environment variables for future
+configuration metrics; consumers and publisher channels retain their existing
+application configuration keys. Compose substitutes environment variables before
+`.env` values. The values are experimental, not measured capacity. Two limits total
+1536 MiB; check actual host memory and leave room for the OS and infrastructure.
+The limit does not reserve memory or prevent swapping.
+
+For another app host, set its own private bind IP. Use the same Compose project
+name `pulseflow-app`; do not override it with `-p` or `COMPOSE_PROJECT_NAME`.
+Additional API services need unique names (`api-3`, etc.), ports, matching HAProxy
+backends and Prometheus targets. Multi-host ingress/load balancing and migration
+coordination remain operator responsibilities; Compose alone does not distribute
+replicas between hosts.

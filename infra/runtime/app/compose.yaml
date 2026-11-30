@@ -1,11 +1,17 @@
+name: pulseflow-app
+
 x-api-environment: &api-environment
   ASPNETCORE_URLS: "http://+:8080"
   ConnectionStrings__PulseFlow: "Host=${PULSEFLOW_POSTGRES_HOST:?PULSEFLOW_POSTGRES_HOST must be set};Port=5432;Database=${PULSEFLOW_POSTGRES_DB:?PULSEFLOW_POSTGRES_DB must be set};Username=${PULSEFLOW_POSTGRES_USER:?PULSEFLOW_POSTGRES_USER must be set};Password=${PULSEFLOW_POSTGRES_PASSWORD:?PULSEFLOW_POSTGRES_PASSWORD must be set}"
   ConnectionStrings__RabbitMq: "amqp://${PULSEFLOW_RABBITMQ_USER:?PULSEFLOW_RABBITMQ_USER must be set}:${PULSEFLOW_RABBITMQ_PASSWORD:?PULSEFLOW_RABBITMQ_PASSWORD must be set}@${PULSEFLOW_RABBITMQ_HOST:?PULSEFLOW_RABBITMQ_HOST must be set}:5672/"
   ConnectionStrings__Redis: "${PULSEFLOW_REDIS_HOST:?PULSEFLOW_REDIS_HOST must be set}:6379,abortConnect=false"
   RabbitMq__QueueName: "pulseflow.ingestion-batches"
-  RabbitMq__ConsumerCount: "1"
-  RabbitMq__PublisherChannelCount: "4"
+  RabbitMq__ConsumerCount: "${PULSEFLOW_CONSUMER_COUNT:-1}"
+  RabbitMq__PublisherChannelCount: "${PULSEFLOW_PUBLISHER_CHANNEL_COUNT:-4}"
+  PULSEFLOW_CPU_LIMIT: "${PULSEFLOW_CPU_LIMIT:-0.75}"
+  PULSEFLOW_MEMORY_LIMIT_MIB: "${PULSEFLOW_MEMORY_LIMIT_MIB:-768}"
+  PULSEFLOW_CONSUMER_COUNT: "${PULSEFLOW_CONSUMER_COUNT:-1}"
+  PULSEFLOW_PUBLISHER_CHANNEL_COUNT: "${PULSEFLOW_PUBLISHER_CHANNEL_COUNT:-4}"
   Ingestion__ChunkCapacity: "100"
   Ingestion__MaxBatchBytes: "10485760"
   IngestionRateLimit__RequestLimit: "10000000"
@@ -21,8 +27,10 @@ services:
     restart: "no"
 
   api-1:
+    cpus: "${PULSEFLOW_CPU_LIMIT:-0.75}"
+    mem_limit: "${PULSEFLOW_MEMORY_LIMIT_MIB:-768}m"
     ports:
-      - "10.0.1.10:8081:8080"
+      - "${PULSEFLOW_APP_BIND_IP:-10.0.1.10}:8081:8080"
     image: ${PULSEFLOW_IMAGE:?PULSEFLOW_IMAGE must be set}
     restart: unless-stopped
     depends_on:
@@ -31,8 +39,10 @@ services:
     environment: *api-environment
 
   api-2:
+    cpus: "${PULSEFLOW_CPU_LIMIT:-0.75}"
+    mem_limit: "${PULSEFLOW_MEMORY_LIMIT_MIB:-768}m"
     ports:
-      - "10.0.1.10:8082:8080"
+      - "${PULSEFLOW_APP_BIND_IP:-10.0.1.10}:8082:8080"
     image: ${PULSEFLOW_IMAGE:?PULSEFLOW_IMAGE must be set}
     restart: unless-stopped
     depends_on:
@@ -50,6 +60,6 @@ services:
         condition: service_started
     ports:
       - "80:8080"
-      - "10.0.1.10:8404:8404"
+      - "${PULSEFLOW_APP_BIND_IP:-10.0.1.10}:8404:8404"
     volumes:
       - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro

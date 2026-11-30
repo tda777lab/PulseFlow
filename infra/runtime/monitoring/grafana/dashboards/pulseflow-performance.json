@@ -432,7 +432,7 @@
     {
       "id": 9,
       "type": "timeseries",
-      "title": "Ingestion RPS \u2014 total and per instance",
+      "title": "Ingestion RPS — total and per instance",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -441,7 +441,7 @@
       "gridPos": {
         "x": 0,
         "y": 6,
-        "w": 12,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -505,9 +505,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
+        "x": 8,
         "y": 6,
-        "w": 12,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -580,9 +580,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 14,
-        "w": 12,
+        "x": 16,
+        "y": 6,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -637,7 +637,7 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
+        "x": 0,
         "y": 14,
         "w": 12,
         "h": 8
@@ -694,8 +694,8 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 22,
+        "x": 12,
+        "y": 14,
         "w": 12,
         "h": 8
       },
@@ -747,7 +747,7 @@
       "title": "Ingestion Pipeline",
       "gridPos": {
         "x": 0,
-        "y": 30,
+        "y": 22,
         "w": 24,
         "h": 1
       }
@@ -763,8 +763,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 31,
-        "w": 12,
+        "y": 23,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -837,9 +837,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 31,
-        "w": 12,
+        "x": 6,
+        "y": 23,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -903,9 +903,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 39,
-        "w": 12,
+        "x": 12,
+        "y": 23,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -960,9 +960,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 39,
-        "w": 12,
+        "x": 18,
+        "y": 23,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1036,8 +1036,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 47,
-        "w": 12,
+        "y": 31,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -1110,9 +1110,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 47,
-        "w": 12,
+        "x": 8,
+        "y": 31,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -1176,9 +1176,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 55,
-        "w": 12,
+        "x": 16,
+        "y": 31,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -1238,7 +1238,7 @@
       "title": ".NET Runtime",
       "gridPos": {
         "x": 0,
-        "y": 63,
+        "y": 39,
         "w": 24,
         "h": 1
       }
@@ -1254,8 +1254,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 64,
-        "w": 12,
+        "y": 40,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1310,9 +1310,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 64,
-        "w": 12,
+        "x": 6,
+        "y": 40,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1367,9 +1367,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 72,
-        "w": 12,
+        "x": 12,
+        "y": 40,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1424,9 +1424,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 72,
-        "w": 12,
+        "x": 18,
+        "y": 40,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1482,8 +1482,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 80,
-        "w": 12,
+        "y": 48,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -1538,9 +1538,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 80,
-        "w": 12,
+        "x": 8,
+        "y": 48,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -1595,9 +1595,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 88,
-        "w": 12,
+        "x": 16,
+        "y": 48,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -1648,7 +1648,7 @@
       "title": "Infrastructure",
       "gridPos": {
         "x": 0,
-        "y": 96,
+        "y": 56,
         "w": 24,
         "h": 1
       }
@@ -1664,8 +1664,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 97,
-        "w": 12,
+        "y": 57,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1720,9 +1720,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 97,
-        "w": 12,
+        "x": 6,
+        "y": 57,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1777,9 +1777,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 105,
-        "w": 12,
+        "x": 12,
+        "y": 57,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1843,9 +1843,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 105,
-        "w": 12,
+        "x": 18,
+        "y": 57,
+        "w": 6,
         "h": 8
       },
       "targets": [
@@ -1910,8 +1910,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 113,
-        "w": 12,
+        "y": 65,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -1966,9 +1966,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 113,
-        "w": 12,
+        "x": 8,
+        "y": 65,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -2032,9 +2032,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 121,
-        "w": 12,
+        "x": 16,
+        "y": 65,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -2089,9 +2089,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 121,
-        "w": 12,
+        "x": 0,
+        "y": 73,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -2146,9 +2146,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 129,
-        "w": 12,
+        "x": 8,
+        "y": 73,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -2203,9 +2203,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
-        "y": 129,
-        "w": 12,
+        "x": 16,
+        "y": 73,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -2222,6 +2222,368 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "type": "row",
+      "title": "Replica Saturation",
+      "gridPos": {
+        "x": 0,
+        "y": 81,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 42,
+      "type": "timeseries",
+      "title": "CPU usage / quota",
+      "description": "Usage as a percentage of the configured cgroup CPU quota.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 82,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(100 * (sum by (host, replica) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}[$__rate_interval]))) / (sum by (host, replica) (container_spec_cpu_quota{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}) / sum by (host, replica) (container_spec_cpu_period{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}))) and on (host, replica) (up{job=\"pulseflow-api\",instance=~\"$api_instance\"} >= 0)",
+          "legendFormat": "{{host}} / {{replica}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 43,
+      "type": "timeseries",
+      "title": "CPU throttling",
+      "description": "Percentage of enforcement periods throttled; duration rate is reported in seconds per second.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 82,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(100 * (sum by (host, replica) (rate(container_cpu_cfs_throttled_periods_total{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}[$__rate_interval]))) / (sum by (host, replica) (rate(container_cpu_cfs_periods_total{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}[$__rate_interval])))) and on (host, replica) (up{job=\"pulseflow-api\",instance=~\"$api_instance\"} >= 0)",
+          "legendFormat": "{{host}} / {{replica}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "type": "timeseries",
+      "title": "Memory working set / limit",
+      "description": "Working set as a percentage of the cgroup memory limit.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 82,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(100 * (sum by (host, replica) (container_memory_working_set_bytes{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"})) / (sum by (host, replica) (container_spec_memory_limit_bytes{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}))) and on (host, replica) (up{job=\"pulseflow-api\",instance=~\"$api_instance\"} >= 0)",
+          "legendFormat": "{{host}} / {{replica}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 45,
+      "type": "timeseries",
+      "title": "Memory usage and limit",
+      "description": "cgroup memory usage and actual limit per replica.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 90,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum by (host, replica) (container_memory_usage_bytes{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"})) and on (host, replica) (up{job=\"pulseflow-api\",instance=~\"$api_instance\"} >= 0)",
+          "legendFormat": "{{host}} / {{replica}} usage",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "(sum by (host, replica) (container_spec_memory_limit_bytes{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"})) and on (host, replica) (up{job=\"pulseflow-api\",instance=~\"$api_instance\"} >= 0)",
+          "legendFormat": "{{host}} / {{replica}} limit",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "type": "timeseries",
+      "title": "Container OOM events",
+      "description": "Increase in observed OOM events during the selected rate interval. Availability depends on cAdvisor and the host kernel; missing data does not mean zero.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 90,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum by (host, replica) (increase(container_oom_events_total{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}[$__rate_interval]))) and on (host, replica) (up{job=\"pulseflow-api\",instance=~\"$api_instance\"} >= 0)",
+          "legendFormat": "{{host}} / {{replica}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "type": "timeseries",
+      "title": "CPU throttled duration",
+      "description": "Rate of cumulative throttled duration in seconds per second; it can exceed 1.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 90,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum by (host, replica) (rate(container_cpu_cfs_throttled_seconds_total{job=\"cadvisor\",replica!=\"\",host=~\"$ec2_host\"}[$__rate_interval]))) and on (host, replica) (up{job=\"pulseflow-api\",instance=~\"$api_instance\"} >= 0)",
+          "legendFormat": "{{host}} / {{replica}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
           "color": {
             "mode": "palette-classic"
           },

@@ -9,7 +9,30 @@ scrape_configs:
 
   - job_name: pulseflow-api
     static_configs:
-      - targets: ["10.0.1.10:8081", "10.0.1.10:8082"]
+      - targets: ["10.0.1.10:8081"]
+        labels:
+          host: pulseflow-app
+          replica: api-1
+      - targets: ["10.0.1.10:8082"]
+        labels:
+          host: pulseflow-app
+          replica: api-2
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["10.0.1.10:8080"]
+        labels:
+          host: pulseflow-app
+    metric_relabel_configs:
+      - source_labels: [container_label_com_docker_compose_project]
+        regex: pulseflow-app
+        action: keep
+      - source_labels: [container_label_com_docker_compose_service]
+        regex: '(api-[0-9]+)'
+        target_label: replica
+      - source_labels: [replica]
+        regex: 'api-[0-9]+'
+        action: keep
 
   - job_name: rabbitmq
     static_configs:
