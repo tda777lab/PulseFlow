@@ -1,4 +1,4 @@
-name: pulseflow-app
+name: app
 
 x-api-environment: &api-environment
   ASPNETCORE_URLS: "http://+:8080"

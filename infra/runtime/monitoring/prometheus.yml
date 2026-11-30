@@ -25,7 +25,7 @@ scrape_configs:
           host: pulseflow-app
     metric_relabel_configs:
       - source_labels: [container_label_com_docker_compose_project]
-        regex: pulseflow-app
+        regex: app
         action: keep
       - source_labels: [container_label_com_docker_compose_service]
         regex: '(api-[0-9]+)'

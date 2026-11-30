@@ -69,7 +69,7 @@ application configuration keys. Compose substitutes environment variables before
 The limit does not reserve memory or prevent swapping.
 
 For another app host, set its own private bind IP. Use the same Compose project
-name `pulseflow-app`; do not override it with `-p` or `COMPOSE_PROJECT_NAME`.
+name `app`; do not override it with `-p` or `COMPOSE_PROJECT_NAME`.
 Additional API services need unique names (`api-3`, etc.), ports, matching HAProxy
 backends and Prometheus targets. Multi-host ingress/load balancing and migration
 coordination remain operator responsibilities; Compose alone does not distribute
