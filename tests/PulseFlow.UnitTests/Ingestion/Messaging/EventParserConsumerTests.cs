@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using System.Reflection;
+using System.Diagnostics.Metrics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using PulseFlow.Api.Ingestion;
@@ -10,6 +11,7 @@ using PulseFlow.Api.Ingestion.Messaging.RabbitMq;
 using PulseFlow.Api.Ingestion.Ndjson;
 using PulseFlow.Api.Ingestion.Persistence;
 using PulseFlow.Api.Ingestion.Validation;
+using PulseFlow.Api.Observability;
 using PulseFlow.Api.Startup;
 using RabbitMQ.Client;
 
@@ -17,6 +19,66 @@ namespace PulseFlow.UnitTests.Ingestion.Messaging;
 
 public sealed class EventParserConsumerTests
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ProcessDeliveryAsync_CompletedOrFailed_ReleasesActiveConsumer(bool fail)
+    {
+        // Arrange
+        long active = -1;
+        using var listener = new MeterListener();
+        listener.InstrumentPublished = (instrument, meterListener) =>
+        {
+            if (instrument.Meter.Name == PulseFlowMetrics.MeterName && instrument.Name == "pulseflow.consumer.active")
+            {
+                meterListener.EnableMeasurementEvents(instrument);
+            }
+        };
+        listener.SetMeasurementEventCallback<long>((_, value, _, _) => active = value);
+        listener.Start();
+        var store = new RecordingEventChunkStore(fail ? new InvalidOperationException("failed") : null);
+        await using var testContext = CreateTestContext(store);
+
+        // Act
+        await testContext.DeliverAsync(Encoding.UTF8.GetBytes(CreateRecordJson("valid") + "\n"));
+        listener.RecordObservableInstruments();
+
+        // Assert
+        Assert.Equal(0, active);
+    }
+
+    [Fact]
+    public async Task ProcessDeliveryAsync_CancelledWhileProcessing_ReleasesActiveConsumer()
+    {
+        // Arrange
+        long active = -1;
+        using var listener = new MeterListener();
+        listener.InstrumentPublished = (instrument, meterListener) =>
+        {
+            if (instrument.Meter.Name == PulseFlowMetrics.MeterName && instrument.Name == "pulseflow.consumer.active")
+            {
+                meterListener.EnableMeasurementEvents(instrument);
+            }
+        };
+        listener.SetMeasurementEventCallback<long>((_, value, _, _) => active = value);
+        listener.Start();
+        var store = new RecordingEventChunkStore(waitForCancellation: true);
+        await using var testContext = CreateTestContext(store);
+        await testContext.SendAsync(Encoding.UTF8.GetBytes(CreateRecordJson("valid") + "\n"));
+        await store.StoreAttempted.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        listener.RecordObservableInstruments();
+        var activeDuringProcessing = active;
+
+        // Act
+        await testContext.StopAsync();
+        await testContext.Consumer.DispatchCompleted.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        listener.RecordObservableInstruments();
+
+        // Assert
+        Assert.Equal(1, activeDuringProcessing);
+        Assert.Equal(0, active);
+    }
+
     [Fact]
     public async Task EventParserConsumer_ValidRawBatch_PassesRecordsThroughExistingParsingAndPersistencePath()
     {
@@ -344,6 +406,8 @@ public sealed class EventParserConsumerTests
 
         public TaskCompletionSource Disposed { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
+        public TaskCompletionSource DispatchCompleted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
         public int AcknowledgementCount { get; private set; }
 
         public int RejectionCount { get; private set; }
@@ -439,6 +503,10 @@ public sealed class EventParserConsumerTests
             catch (Exception exception)
             {
                 _consumptionFailure.TrySetException(exception);
+            }
+            finally
+            {
+                DispatchCompleted.TrySetResult();
             }
         }
     }

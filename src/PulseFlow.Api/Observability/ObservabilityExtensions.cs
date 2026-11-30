@@ -6,6 +6,7 @@ internal static class ObservabilityExtensions
 {
     internal static IServiceCollection AddPulseFlowObservability(this IServiceCollection services)
     {
+        services.AddSingleton<ConfiguredSaturationMetrics>();
         services
             .AddOpenTelemetry()
             .WithMetrics(metrics =>
@@ -34,6 +35,8 @@ internal static class ObservabilityExtensions
 
     internal static WebApplication UsePulseFlowObservability(this WebApplication app)
     {
+        PulseFlowMetrics.Initialize();
+        _ = app.Services.GetRequiredService<ConfiguredSaturationMetrics>();
         app.UseOpenTelemetryPrometheusScrapingEndpoint();
         return app;
     }

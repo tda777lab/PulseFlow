@@ -42,7 +42,27 @@ public sealed class EfCoreEventChunkStore : IEventChunkStore
 
     private async Task StoreChunkAsync(IReadOnlyCollection<EventEnvelope> events, CancellationToken ct)
     {
-        await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
+        var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
+        PulseFlowMetrics.WriteTransactionStarted();
+        try
+        {
+            await using (transaction)
+            {
+                await WriteChunkAsync(events, transaction, ct);
+            }
+        }
+        finally
+        {
+            PulseFlowMetrics.WriteTransactionFinished();
+        }
+    }
+
+    private async Task WriteChunkAsync(
+        IReadOnlyCollection<EventEnvelope> events,
+        IDbContextTransaction transaction,
+        CancellationToken ct
+    )
+    {
         var connection = (NpgsqlConnection)_dbContext.Database.GetDbConnection();
         var databaseTransaction = (NpgsqlTransaction)transaction.GetDbTransaction();
 

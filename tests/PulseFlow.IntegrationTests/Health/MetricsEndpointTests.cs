@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using PulseFlow.Api.Startup;
@@ -23,7 +25,13 @@ public sealed class MetricsEndpointTests
                 var consumer = services.Last(d => d.ServiceType == typeof(IHostedService) && d.ImplementationFactory is not null);
                 services.Remove(consumer);
             });
-        using var client = factory.CreateClient();
+        using var configuredFactory = factory.WithWebHostBuilder(builder => builder.ConfigureAppConfiguration((_, configuration) =>
+            configuration.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["PULSEFLOW_CPU_LIMIT"] = "0.75",
+                ["PULSEFLOW_MEMORY_LIMIT_MIB"] = "768",
+            })));
+        using var client = configuredFactory.CreateClient();
         await client.GetAsync("/health/live");
         PulseFlow.Api.Observability.PulseFlowMetrics.RecordPublishedBatch("{}\n"u8);
 
@@ -36,5 +44,11 @@ public sealed class MetricsEndpointTests
         Assert.Contains("http_server_request_duration_seconds_count", metrics);
         Assert.Contains("dotnet_process_cpu_time_seconds_total", metrics);
         Assert.Contains("pulseflow_events_accepted_total", metrics);
+        Assert.Contains("pulseflow_consumer_configured{otel_scope_name=\"PulseFlow.Ingestion\"} 1", metrics);
+        Assert.Contains("pulseflow_publisher_channels_configured{otel_scope_name=\"PulseFlow.Ingestion\"} 4", metrics);
+        Assert.Contains("pulseflow_consumer_active{otel_scope_name=\"PulseFlow.Ingestion\"}", metrics);
+        Assert.Contains("pulseflow_postgresql_write_transactions_active{otel_scope_name=\"PulseFlow.Ingestion\"}", metrics);
+        Assert.Contains("pulseflow_container_cpu_configured{otel_scope_name=\"PulseFlow.Ingestion\"} 0.75", metrics);
+        Assert.Contains("pulseflow_container_memory_configured_bytes{otel_scope_name=\"PulseFlow.Ingestion\"} 805306368", metrics);
     }
 }

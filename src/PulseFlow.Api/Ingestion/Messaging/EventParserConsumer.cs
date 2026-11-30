@@ -83,6 +83,19 @@ public sealed class EventParserConsumer : BackgroundService, IStartupReadinessPa
 
     private async Task ProcessDeliveryAsync(IngestionBatchDelivery delivery, CancellationToken cancellationToken)
     {
+        PulseFlowMetrics.ConsumerStarted();
+        try
+        {
+            await ProcessDeliveryCoreAsync(delivery, cancellationToken);
+        }
+        finally
+        {
+            PulseFlowMetrics.ConsumerFinished();
+        }
+    }
+
+    private async Task ProcessDeliveryCoreAsync(IngestionBatchDelivery delivery, CancellationToken cancellationToken)
+    {
         var started = Stopwatch.GetTimestamp();
         try
         {
