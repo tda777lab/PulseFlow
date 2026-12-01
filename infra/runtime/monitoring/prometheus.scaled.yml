@@ -1,0 +1,120 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: pulseflow-api
+    static_configs:
+      - targets: ["10.0.1.10:8081"]
+        labels:
+          host: pulseflow-app
+          replica: api-1
+      - targets: ["10.0.1.10:8082"]
+        labels:
+          host: pulseflow-app
+          replica: api-2
+      - targets: ["10.0.1.50:8081"]
+        labels:
+          host: pulseflow-app-2
+          replica: api-3
+      - targets: ["10.0.1.50:8082"]
+        labels:
+          host: pulseflow-app-2
+          replica: api-4
+      - targets: ["10.0.1.60:8081"]
+        labels:
+          host: pulseflow-app-3
+          replica: api-5
+      - targets: ["10.0.1.60:8082"]
+        labels:
+          host: pulseflow-app-3
+          replica: api-6
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["10.0.1.10:8080"]
+        labels:
+          host: pulseflow-app
+      - targets: ["10.0.1.50:8080"]
+        labels:
+          host: pulseflow-app-2
+      - targets: ["10.0.1.60:8080"]
+        labels:
+          host: pulseflow-app-3
+
+    metric_relabel_configs:
+      - source_labels: [container_label_com_docker_compose_project]
+        regex: app
+        action: keep
+      - source_labels: [container_label_com_docker_compose_service]
+        regex: '(api-[0-9]+)'
+        target_label: replica
+      - source_labels: [replica]
+        regex: 'api-[0-9]+'
+        action: keep
+      - source_labels: [host, replica]
+        regex: 'pulseflow-app-2;api-1'
+        target_label: replica
+        replacement: api-3
+      - source_labels: [host, replica]
+        regex: 'pulseflow-app-2;api-2'
+        target_label: replica
+        replacement: api-4
+      - source_labels: [host, replica]
+        regex: 'pulseflow-app-3;api-1'
+        target_label: replica
+        replacement: api-5
+      - source_labels: [host, replica]
+        regex: 'pulseflow-app-3;api-2'
+        target_label: replica
+        replacement: api-6
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["10.0.1.20:15692"]
+
+  - job_name: redis
+    static_configs:
+      - targets: ["10.0.1.20:9121"]
+
+  - job_name: postgres
+    static_configs:
+      - targets: ["10.0.1.30:9187"]
+
+  - job_name: pgbouncer
+    static_configs:
+      - targets: ["10.0.1.30:9127"]
+
+  - job_name: node
+    static_configs:
+      - targets: ["10.0.1.10:9100"]
+        labels:
+          host: pulseflow-app
+
+      - targets: ["10.0.1.20:9100"]
+        labels:
+          host: pulseflow-messaging
+
+      - targets: ["10.0.1.30:9100"]
+        labels:
+          host: pulseflow-postgres
+
+      - targets: ["10.0.1.40:9100"]
+        labels:
+          host: pulseflow-monitoring
+
+      - targets: ["10.0.1.50:9100"]
+        labels:
+          host: pulseflow-app-2
+
+      - targets: ["10.0.1.60:9100"]
+        labels:
+          host: pulseflow-app-3
+
+  - job_name: haproxy
+    static_configs:
+      - targets: ["10.0.1.10:8404"]
