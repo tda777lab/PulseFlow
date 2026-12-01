@@ -1,0 +1,232 @@
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 24px;
+    background: #f6f8fa;
+    border-bottom: 1px solid #d0d7de;
+}
+
+header > a {
+    font-size: 20px;
+    font-weight: 600;
+    color: #24292f;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header nav a {
+    font-size: 14px;
+    color: #57606a;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+section {
+    padding: 24px 0;
+    border-bottom: 1px solid #d0d7de;
+    scroll-margin-top: 80px;
+}
+
+section > h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+article {
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    scroll-margin-top: 80px;
+}
+
+article h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+/* Overview */
+
+#overview h1 {
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+#overview h2 {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 8px 0;
+}
+
+.project-label {
+    font-size: 13px;
+    color: #57606a;
+}
+
+.hero-metrics,
+.infrastructure-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.hero-metrics > div,
+.infrastructure-metrics > div {
+    padding: 14px;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    background: #f6f8fa;
+}
+
+.hero-metrics strong,
+.infrastructure-metrics strong {
+    display: block;
+    font-size: 26px;
+    color: #0969da;
+}
+
+.hero-metrics span,
+.infrastructure-metrics span {
+    display: block;
+    font-size: 13px;
+    color: #57606a;
+}
+
+#overview > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Architecture */
+
+#architecture svg {
+    display: block;
+    margin: 20px 0;
+}
+
+/* Benchmarks */
+
+#benchmarks article {
+    margin-bottom: 16px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 9px 12px;
+    border: 1px solid #d0d7de;
+    text-align: left;
+}
+
+th {
+    background: #f6f8fa;
+    font-weight: 600;
+}
+
+td {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+details {
+    margin-top: 16px;
+    padding: 10px 0;
+    border-top: 1px solid #d0d7de;
+}
+
+summary {
+    cursor: pointer;
+    color: #0969da;
+}
+
+details img {
+    display: block;
+    margin: 12px 0;
+    border: 1px solid #d0d7de;
+}
+
+/* Technical evidence */
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+.technology-tags,
+.evidence-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.technology-tags span {
+    padding: 2px 6px;
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 3px;
+}
+
+/* Footer */
+
+footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    font-size: 13px;
+    color: #57606a;
+}
+
+footer a {
+    margin-right: 20px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    header {
+        position: static;
+        padding: 12px 16px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    main {
+        padding: 0 16px;
+    }
+
+    .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section,
+    article {
+        scroll-margin-top: 16px;
+    }
+}
+

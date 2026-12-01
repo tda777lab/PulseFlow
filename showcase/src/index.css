@@ -1,0 +1,34 @@
+:root {
+    font-family: system-ui, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    color: #24292f;
+    background: #ffffff;
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.3;
+}
+
+a {
+    color: #0969da;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
